@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Indiepress";
+  src: url("./assets/Indiepress-KEGA.otf") format("opentype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-logo: "Indiepress", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+}
+
+/* Exact Figma Typography Styles */
+@layer components {
+  .text-chromesthesia {
+    font-family: var(--font-logo);
+    font-size: 42px; /* Reduced from 60px — adjust between 38px and 48px to taste */
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .text-nav {
+    font-family: var(--font-space);
+    font-size: 13px; /* Reduced from 16px — change to 12px or 14px if you want it slightly smaller or larger */
+    line-height: normal;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .text-heading {
+    font-family: var(--font-space);
+    font-size: 60px;
+    line-height: 78px;
+    font-weight: 700;
+  }
+
+  .text-body {
+    font-family: var(--font-inter);
+    font-size: 20px;
+    line-height: normal;
+    font-weight: 400;
+  }
+
+  .text-byline {
+    font-family: var(--font-space);
+    font-size: 16px;
+    line-height: normal;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .text-byline-date {
+    font-family: var(--font-inter);
+    font-size: 16px;
+    line-height: normal;
+    font-weight: 400;
+  }
+
+  .text-subtext {
+    font-family: var(--font-inter);
+    font-size: 16px;
+    line-height: normal;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .text-pullquote {
+    font-family: var(--font-space);
+    font-size: 32px;
+    line-height: normal;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+}
