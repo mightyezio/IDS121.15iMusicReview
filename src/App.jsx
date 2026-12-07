@@ -24,7 +24,7 @@ const REVIEWS = [
     articleTitle:
       "Caught in the Current: Reflecting on Tame Impala's 2015 Masterpiece",
     author: 'Shine Cabantog',
-    authorImage: '/assets/3-Member about/[MEMBER] Shine.jpg',
+    authorImage: '/assets/3-Member about/[MEMBER] Shine.jpeg',
     authorBio:
       "Shine is a Manila-based multimedia artist who designed the blog's layout. Her current earworms are the Cabaret New Broadway Cast Recording and The Stranger by Billy Joel.",
     wrappedPlatform: 'spotify',
