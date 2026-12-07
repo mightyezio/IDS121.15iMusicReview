@@ -74,7 +74,7 @@ const REVIEWS = [
         </p>
 
         <ArticlePhoto
-          src="/assets/2-Reviews/[REVIEW] Currents_1.png"
+          src="/assets/2-Reviews/[REVIEW] Currents_2.png"
           alt="Tame Impala performing live"
           caption="Tame Impala performing live."
           credit="Image from Rolling Stone"
@@ -1395,7 +1395,7 @@ const REVIEWS = [
     artist: "Her's",
     genre: 'Dream Pop',
     reviewType: 'album',
-    heroImage: "/assets/2-Reviews/[REVIEW] Invitation to Her's_1.png",
+    heroImage: "/assets/2-Reviews/[REVIEW] Invitation to Hers_1.png",
     subtext: 'ALBUM REVIEW • INDIE / BEDROOM POP',
     articleTitle:
       "Don't Think It Over—The Legacy of Invitation to Her's by Her's",
@@ -1758,7 +1758,7 @@ const REVIEWS = [
     artist: 'JENNIE',
     genre: 'K-Pop / R&B',
     reviewType: 'album',
-    heroImage: '/assets/2-Reviews/[REVIEW] Ruby_1.png',
+    heroImage: '/assets/2-Reviews/[REVIEW] Ruby_1.jpg',
     subtext: 'ALBUM REVIEW • SOLO DEBUT',
     articleTitle: 'A Ruby in the Rough: A Debut Album by JENNIE',
     author: 'Lina Syjueco',
