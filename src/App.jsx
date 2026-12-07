@@ -1134,7 +1134,7 @@ const REVIEWS = [
     articleTitle:
       "Love Beyond the Black and White: Olivia Rodrigo's you seem pretty sad for a girl so in love",
     author: 'Karl Pelaez',
-    authorImage: '/assets/3-Member about/[MEMBER] Karl.jpg',
+    authorImage: '/assets/3-Member about/[Member] Karl.jpg',
     authorBio:
       'Karl is a big fan of pop music queens, with his favorite artists being Taylor Swift and Olivia Rodrigo. He is fond of music that is catchy but can vividly tell a story through its lyrics.',
     wrappedPlatform: 'spotify',
@@ -1621,7 +1621,7 @@ const REVIEWS = [
     subtext: 'EP REVIEW • VIRTUAL K-POP',
     articleTitle: 'Arson in Heels',
     author: 'Paolo De Leon',
-    authorImage: '/assets/3-Member about/[MEMBER] Paolo.png',
+    authorImage: '/assets/3-Member about/[MEMBER] Paolo De Leon.png',
     authorBio:
       "Paolo worked on Chromesthesia's visual identity and brand system, translating diverse sonic moods into bold editorial graphics.",
     wrappedPlatform: 'spotify',
