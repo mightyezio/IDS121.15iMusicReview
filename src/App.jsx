@@ -1621,7 +1621,7 @@ const REVIEWS = [
     subtext: 'EP REVIEW • VIRTUAL K-POP',
     articleTitle: 'Arson in Heels',
     author: 'Paolo De Leon',
-    authorImage: '/assets/3-Member about/[MEMBER] Paolo.jpg',
+    authorImage: '/assets/3-Member about/[MEMBER] Paolo.png',
     authorBio:
       "Paolo worked on Chromesthesia's visual identity and brand system, translating diverse sonic moods into bold editorial graphics.",
     wrappedPlatform: 'spotify',
@@ -1762,7 +1762,7 @@ const REVIEWS = [
     subtext: 'ALBUM REVIEW • SOLO DEBUT',
     articleTitle: 'A Ruby in the Rough: A Debut Album by JENNIE',
     author: 'Lina Syjueco',
-    authorImage: '/assets/3-Member about/[MEMBER] Lina.jpg',
+    authorImage: '/assets/3-Member about/[MEMBER] Lina.png',
     authorBio:
       'Her favorite artists are Justin Bieber and Olivia Rodrigo. And if not listening to music, you can find her asleep.',
     wrappedPlatform: 'apple',
