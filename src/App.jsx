@@ -1867,7 +1867,7 @@ const REVIEWS = [
         </p>
 
         <ArticlePhoto
-          src="/assets/2-Reviews/[REVIEW] Ruby_1.png"
+          src="/assets/2-Reviews/[REVIEW] Ruby_1.jpg"
           alt="JENNIE — Ruby promotional portrait"
           caption="JENNIE — Ruby (2025)"
           credit="Image from Genius"
