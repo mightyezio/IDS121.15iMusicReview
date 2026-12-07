@@ -1,26 +1,17 @@
 import React, { useState } from 'react';
 import Navbar from './Navbar';
 
-// Converts standard Spotify or Apple Music URLs into official embed iframe URLs
-function getMusicEmbedUrl(url, platform = 'spotify') {
+// Converts standard Spotify URLs into official embed iframe URLs
+function getSpotifyEmbedUrl(url) {
   if (!url) return null;
 
-  if (platform === 'spotify') {
-    const match = url.match(
-      /open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist)\/([a-zA-Z0-9]{22})/
-    );
-    if (match) {
-      return `https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator&theme=0`;
-    }
-    if (url.includes('open.spotify.com/embed/')) return url;
+  const match = url.match(
+    /open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist)\/([a-zA-Z0-9]{22})/
+  );
+  if (match) {
+    return `https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator&theme=0`;
   }
-
-  if (platform === 'apple') {
-    if (url.includes('embed.music.apple.com')) return url;
-    if (url.includes('music.apple.com') && !url.includes('/search?')) {
-      return url.replace('https://music.apple.com', 'https://embed.music.apple.com');
-    }
-  }
+  if (url.includes('open.spotify.com/embed/')) return url;
 
   return null;
 }
@@ -35,22 +26,19 @@ const COLOR_AWARDS = [
       {
         title: 'Under Pressure',
         artist: 'Queen, David Bowie',
-        platform: 'spotify',
         spotifyUrl: 'https://open.spotify.com/track/2fuCquhmrzHpu5xcA1ci9x',
         appleUrl: 'https://music.apple.com/us/album/under-pressure/1440806041?i=1440806768',
       },
       {
         title: 'Run It',
         artist: 'Stray Kids',
-        platform: 'apple',
-        spotifyUrl: 'https://open.spotify.com/search/Run%20It%20Stray%20Kids',
+        spotifyUrl: 'https://open.spotify.com/track/2CGKPHslXh1Zy6JK2zu3Ud?si=e33f0a58e433454f',
         appleUrl: 'https://music.apple.com/us/search?term=Run%20It%20Stray%20Kids',
       },
       {
         title: 'Get Up',
         artist: 'Ciara ft. Chamillionaire',
-        platform: 'apple',
-        spotifyUrl: 'https://open.spotify.com/search/Get%20Up%20Ciara%20Chamillionaire',
+        spotifyUrl: 'https://open.spotify.com/track/3rKCDtV8UcF0RytSiXxypc?si=2e0535f5df7c4b7f',
         appleUrl: 'https://music.apple.com/us/album/get-up-feat-chamillionaire/254938882?i=254938896',
       },
     ],
@@ -64,22 +52,19 @@ const COLOR_AWARDS = [
       {
         title: 'Chicago',
         artist: 'Sufjan Stevens',
-        platform: 'apple',
-        spotifyUrl: 'https://open.spotify.com/search/Chicago%20Sufjan%20Stevens',
+        spotifyUrl: 'https://open.spotify.com/track/1yupbrI7ROhigIHpQBevPh?si=4082cf0ce95943d4',
         appleUrl: 'https://music.apple.com/us/album/chicago/327999409?i=327999499',
       },
       {
         title: 'Twenty',
         artist: 'KickFlip',
-        platform: 'apple',
-        spotifyUrl: 'https://open.spotify.com/search/Twenty%20KickFlip',
+        spotifyUrl: 'https://open.spotify.com/track/4PO2CLAHEtLBDBa8mB9Phw?si=3ef69c691e5c4a9d',
         appleUrl: 'https://music.apple.com/us/search?term=Twenty%20KickFlip',
       },
       {
         title: 'New York State of Mind',
         artist: 'Billy Joel',
-        platform: 'apple',
-        spotifyUrl: 'https://open.spotify.com/search/New%20York%20State%20of%20Mind%20Billy%20Joel',
+        spotifyUrl: 'https://open.spotify.com/track/6yjKlmm7vOszkXEUku1EM1?si=5098fcc936ee4836',
         appleUrl: 'https://music.apple.com/us/album/new-york-state-of-mind/158617952?i=158618026',
       },
     ],
@@ -93,15 +78,13 @@ const COLOR_AWARDS = [
       {
         title: 'Found Heaven',
         artist: 'Conan Gray',
-        platform: 'apple',
-        spotifyUrl: 'https://open.spotify.com/search/Found%20Heaven%20Conan%20Gray',
+        spotifyUrl: 'https://open.spotify.com/track/6qOHp1FkEkv782ggdUFEiK?si=76ef8a18168f4a3b',
         appleUrl: 'https://music.apple.com/us/album/found-heaven/1727658964?i=1727658965',
       },
       {
         title: "Eye-Poppin'",
         artist: 'KickFlip',
-        platform: 'apple',
-        spotifyUrl: 'https://open.spotify.com/search/Eye-Poppin%20KickFlip',
+        spotifyUrl: 'https://open.spotify.com/track/6Pv2Cowet3sAcKbGrcgHm0?si=d39371af176043c2',
         appleUrl: 'https://music.apple.com/us/search?term=Eye-Poppin%20KickFlip',
       },
     ],
@@ -115,21 +98,18 @@ const COLOR_AWARDS = [
       {
         title: 'the lakes',
         artist: 'Taylor Swift',
-        platform: 'spotify',
         spotifyUrl: 'https://open.spotify.com/track/0eFQWVz0qIxDOvhLpZ40P7',
         appleUrl: 'https://music.apple.com/us/album/the-lakes-bonus-track/1528112358?i=1528112388',
       },
       {
         title: 'lacy',
         artist: 'Olivia Rodrigo',
-        platform: 'spotify',
         spotifyUrl: 'https://open.spotify.com/track/6QT6j7rKt7Vk3IuV2AUO9W',
         appleUrl: 'https://music.apple.com/us/album/lacy/1694386825?i=1694387109',
       },
       {
         title: 'The Less I Know The Better',
         artist: 'Tame Impala',
-        platform: 'spotify',
         spotifyUrl: 'https://open.spotify.com/track/6K4t31amVTZDgR3sKmwUJJ',
         appleUrl: 'https://music.apple.com/us/album/the-less-i-know-the-better/1440838039?i=1440838237',
       },
@@ -144,22 +124,19 @@ const COLOR_AWARDS = [
       {
         title: 'Above the Chinese Restaurant',
         artist: 'Laufey',
-        platform: 'apple',
-        spotifyUrl: 'https://open.spotify.com/search/Above%20the%20Chinese%20Restaurant%20Laufey',
+        spotifyUrl: 'https://open.spotify.com/track/4bQaYjJTtUC1tNlZGDwENU?si=d85aeb0199e643c5',
         appleUrl: 'https://music.apple.com/us/search?term=Above%20the%20Chinese%20Restaurant%20Laufey',
       },
       {
         title: 'Let Me Love My Youth',
         artist: 'HANRORO',
-        platform: 'apple',
-        spotifyUrl: 'https://open.spotify.com/search/Let%20Me%20Love%20My%20Youth%20HANRORO',
+        spotifyUrl: 'https://open.spotify.com/track/4KA9VMFIKUUMjEcnwiylr1?si=b28006a2eb7446a6',
         appleUrl: 'https://music.apple.com/us/search?term=Let%20Me%20Love%20My%20Youth%20HANRORO',
       },
       {
         title: 'Vincent',
         artist: 'Don McLean',
-        platform: 'apple',
-        spotifyUrl: 'https://open.spotify.com/search/Vincent%20Don%20McLean',
+        spotifyUrl: 'https://open.spotify.com/track/0VNzEY1G4GLqcNx5qaaTl6?si=c43c657cfd0247a5',
         appleUrl: 'https://music.apple.com/us/album/vincent/1440857781?i=1440858012',
       },
     ],
@@ -173,22 +150,19 @@ const COLOR_AWARDS = [
       {
         title: 'Chinese Satellite',
         artist: 'Phoebe Bridgers',
-        platform: 'apple',
-        spotifyUrl: 'https://open.spotify.com/search/Chinese%20Satellite%20Phoebe%20Bridgers',
+        spotifyUrl: 'https://open.spotify.com/track/1scaOnahzG7o8pfwfsL784?si=fd5b2baaef504df3',
         appleUrl: 'https://music.apple.com/us/album/chinese-satellite/1504699857?i=1504700018',
       },
       {
         title: 'D (Half Moon)',
         artist: 'DEAN',
-        platform: 'spotify',
         spotifyUrl: 'https://open.spotify.com/track/3uA8SjMyDmkHw0Punchg3G',
         appleUrl: 'https://music.apple.com/us/album/d-half-moon-feat-gaeko/1443137645?i=1443137846',
       },
       {
         title: 'Oh Yeah?',
         artist: 'Steve Lacy',
-        platform: 'apple',
-        spotifyUrl: 'https://open.spotify.com/search/Oh%20Yeah%20Steve%20Lacy',
+        spotifyUrl: 'https://open.spotify.com/track/22NHkFYbgxB2Zirj29Gbp8?si=5898e3b73bbc4faa',
         appleUrl: 'https://music.apple.com/us/search?term=Oh%20Yeah%20Steve%20Lacy',
       },
     ],
@@ -290,13 +264,10 @@ export default function PeoplesChoicePage({
                 </p>
               </div>
 
-              {/* Awarded Songs + Embedded Players / Action Links */}
+              {/* Awarded Songs + Spotify Preview Players + Apple Music / Spotify Buttons */}
               <div className="flex flex-col gap-4">
                 {award.songs.map((song, idx) => {
-                  const embedSrc =
-                    song.platform === 'apple'
-                      ? getMusicEmbedUrl(song.appleUrl, 'apple')
-                      : getMusicEmbedUrl(song.spotifyUrl, 'spotify');
+                  const spotifyEmbedSrc = getSpotifyEmbedUrl(song.spotifyUrl);
 
                   return (
                     <div
@@ -305,7 +276,7 @@ export default function PeoplesChoicePage({
                     >
                       <div
                         className={`flex flex-wrap items-center justify-between gap-3 ${
-                          embedSrc ? 'mb-3.5' : ''
+                          spotifyEmbedSrc ? 'mb-3.5' : ''
                         }`}
                       >
                         <h3 className="font-inter text-sm sm:text-base font-medium text-white">
@@ -342,14 +313,14 @@ export default function PeoplesChoicePage({
                         </div>
                       </div>
 
-                      {/* Embedded Spotify or Apple Music Player (only renders when a direct track URL is present) */}
-                      {embedSrc && (
+                      {/* Spotify Preview Embed Only */}
+                      {spotifyEmbedSrc && (
                         <div className="overflow-hidden rounded-xl bg-black/50">
                           <iframe
                             title={`${song.title} by ${song.artist}`}
-                            src={embedSrc}
+                            src={spotifyEmbedSrc}
                             width="100%"
-                            height={song.platform === 'apple' ? '150' : '80'}
+                            height="80"
                             frameBorder="0"
                             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                             loading="lazy"
