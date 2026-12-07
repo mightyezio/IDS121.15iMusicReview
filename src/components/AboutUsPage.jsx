@@ -145,6 +145,7 @@ export default function AboutUsPage({
   onNavigateHome,
   onNavigateReviews,
   onNavigateAbout,
+  onNavigateAwards,
 }) {
   return (
     <div
@@ -163,13 +164,14 @@ export default function AboutUsPage({
       </div>
 
       <div className="relative z-10">
-        {/* UNIFIED NAVBAR (Silver-White Chromesthesia Wordmark from About Us Peg) */}
+        {/* UNIFIED NAVBAR */}
         <Navbar
           activePage="about"
           logoColor="#D8D8DC"
           onNavigateHome={onNavigateHome}
           onNavigateReviews={onNavigateReviews}
           onNavigateAbout={onNavigateAbout}
+          onNavigateAwards={onNavigateAwards}
         />
 
         {/* PAGE HEADER */}
@@ -186,7 +188,7 @@ export default function AboutUsPage({
         {/* ALTERNATING 9-MEMBER SPOTLIGHT CARDS */}
         <main className="max-w-4xl mx-auto px-6 pt-4 pb-24 flex flex-col gap-7 sm:gap-8">
           {MEMBERS.map((member, index) => {
-            const isFlipped = index % 2 === 1; // Alternates left/right photo like Figma peg
+            const isFlipped = index % 2 === 1;
             const style = THEME_STYLES[member.theme] || THEME_STYLES.pink;
             const isApple = member.wrappedPlatform === 'apple';
             const wrappedLabel = isApple ? 'Apple Music Replay' : 'Spotify Wrapped';
@@ -194,15 +196,14 @@ export default function AboutUsPage({
               ? 'hover:bg-[#FA243C] hover:text-white hover:border-[#FA243C]'
               : 'hover:bg-[#1DB954] hover:text-neutral-950 hover:border-[#1DB954]';
 
-            // Match member to their review if available
             const memberReview = reviews.find((r) => {
-            const author = r.author.toLowerCase();
-            const memberName = member.name.toLowerCase();
-            return (
-              author === memberName ||
-              (memberName === 'sam co' && author === 'samantha nicole m. co')
-            );
-          });
+              const author = r.author.toLowerCase();
+              const memberName = member.name.toLowerCase();
+              return (
+                author === memberName ||
+                (memberName === 'sam co' && author === 'samantha nicole m. co')
+              );
+            });
 
             return (
               <article
@@ -219,7 +220,7 @@ export default function AboutUsPage({
                     className={`relative h-44 w-44 sm:h-48 sm:w-48 shrink-0 overflow-hidden rounded-2xl bg-neutral-900 ring-1 ${style.ring}`}
                   >
                     <img
-                      src={member.image}
+                      src={encodeURI(member.image)}
                       alt={member.name}
                       loading="lazy"
                       className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
@@ -329,10 +330,10 @@ export default function AboutUsPage({
               </button>
               <button
                 type="button"
-                onClick={onNavigateHome}
+                onClick={onNavigateAwards || onNavigateHome}
                 className="text-left uppercase hover:text-[#C9DF76] transition-colors cursor-pointer"
               >
-                PEOPLE'S CHOICE AWARDS
+                OUR CHOICE AWARDS
               </button>
             </div>
           </div>
