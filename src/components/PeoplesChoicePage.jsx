@@ -156,7 +156,7 @@ const COLOR_AWARDS = [
       {
         title: 'D (Half Moon)',
         artist: 'DEAN',
-        spotifyUrl: 'https://open.spotify.com/track/3uA8SjMyDmkHw0Punchg3G',
+        spotifyUrl: 'https://open.spotify.com/track/3uA8SjMyDtwtt0jLPMQbVD?si=3ba5f81ac9694de2',
         appleUrl: 'https://music.apple.com/us/album/d-half-moon-feat-gaeko/1443137645?i=1443137846',
       },
       {
